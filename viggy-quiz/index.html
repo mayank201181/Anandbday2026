@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Well Do You Know Viggy? · The Beatles</title>
+  <meta name="description" content="Ten questions from twelve years of The Beatles chat. Answers revealed at the end." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b16; --panel: rgba(16, 21, 40, 0.78); --line: rgba(232, 200, 122, 0.22);
+      --gold: #e8c87a; --gold-soft: #f0d98c; --cream: #f5f1e8; --text: #e7e3d8; --muted: #9aa0b5;
+      --ok: #8fd3a5; --bad: #f0a3a3;
+      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100%; }
+    body { min-height: 100vh; overflow-x: hidden; }
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+    .bg img { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; filter: blur(2px) brightness(0.42) saturate(0.9);
+      opacity: 0; transition: opacity 0.9s ease; animation: drift 18s ease-in-out infinite alternate; }
+    .bg img.on { opacity: 1; }
+    .bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(8,11,22,0.15), rgba(8,11,22,0.85) 75%); }
+    @keyframes drift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+
+    main { position: relative; z-index: 1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .card { width: 100%; max-width: 560px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+      padding: 30px 24px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: rise 0.5s ease both;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    [hidden] { display: none !important; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); text-align: center; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.1rem, 8vw, 3rem); line-height: 1.05; color: var(--cream); text-align: center; margin: 12px 0 14px; }
+    h1 .gold { color: var(--gold-soft); }
+    .lead { color: var(--text); text-align: center; line-height: 1.6; font-size: 0.98rem; }
+    .lead strong { color: var(--gold-soft); font-weight: 600; }
+    label { display: block; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 7px 4px; }
+    input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 12px; color: var(--cream);
+      font: 500 1.02rem var(--sans); padding: 13px 15px; outline: none; }
+    input:focus { border-color: var(--gold); background: rgba(255,255,255,0.09); }
+    .err { color: var(--bad); font-size: 0.82rem; min-height: 1.1em; margin: 8px 4px 0; }
+    .btn { display: block; width: 100%; margin-top: 20px; padding: 15px 18px; border-radius: 14px; border: 0; cursor: pointer;
+      background: linear-gradient(180deg, var(--gold-soft), #c9a455); color: #1a1408; font: 600 0.95rem var(--sans); letter-spacing: 0.06em; }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn.ghost { background: transparent; color: var(--gold-soft); border: 1px solid var(--line); }
+    .shake { animation: shake 0.4s ease; }
+
+    .progress { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
+    .progress span { width: 22px; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.15); }
+    .progress span.done { background: var(--gold); }
+    .progress span.now { background: var(--cream); }
+    .qnum { font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); text-align: center; }
+    .question { font-family: var(--serif); font-size: clamp(1.35rem, 5.2vw, 1.7rem); line-height: 1.3; color: var(--cream); text-align: center; margin: 10px 0 20px; }
+    .opts { display: grid; gap: 10px; }
+    .opt { text-align: left; padding: 14px 16px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05);
+      color: var(--text); font: 500 0.98rem var(--sans); cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+    .opt:hover { border-color: var(--line); background: rgba(255,255,255,0.08); }
+    .opt:active { transform: scale(0.99); }
+    .opt.sel { border-color: var(--gold); background: rgba(232,200,122,0.16); color: var(--cream); }
+    .opt .l { display: inline-block; width: 1.6em; color: var(--gold); font-weight: 600; }
+    .note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 14px; }
+
+    .score { text-align: center; margin: 8px 0 6px; font-family: var(--serif); font-size: 4.2rem; color: var(--gold-soft); line-height: 1; }
+    .score small { font-size: 1.6rem; color: var(--muted); }
+    .verdict { text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--cream); margin-bottom: 6px; }
+    .reveals { margin-top: 22px; display: grid; gap: 14px; }
+    .rv { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+    .rv img { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; }
+    .rv .q { font-size: 0.86rem; color: var(--muted); line-height: 1.4; }
+    .rv .a { margin-top: 6px; font-weight: 600; font-size: 0.95rem; }
+    .rv .a.ok { color: var(--ok); } .rv .a.no { color: var(--bad); }
+    .rv .a .yours { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); }
+    .rv .p { margin-top: 6px; font-family: var(--serif); font-size: 1.02rem; line-height: 1.35; color: var(--cream); }
+    .foot { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 22px; }
+    .foot a { color: var(--gold); }
+    @media (max-width: 420px) { .rv { grid-template-columns: 70px 1fr; } .rv img { width: 70px; height: 70px; } }
+  </style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <main>
+    <!-- Start -->
+    <section class="card" id="start">
+      <p class="kicker">The Beatles · 3 December 2026</p>
+      <h1>How well do you know <span class="gold">Viggy</span>?</h1>
+      <p class="lead">Ten questions from twelve years of our chat, from Shanghai to New York to London. <strong>Answers stay secret until the end</strong>, then every one is revealed with the photo and the actual message.</p>
+      <form id="startForm" autocomplete="off">
+        <label for="code">Access code</label>
+        <input id="code" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ask a Beatle" />
+        <label for="name">Your name</label>
+        <input id="name" type="text" maxlength="40" placeholder="so your score goes on the board" />
+        <p class="err" id="startErr" role="alert"></p>
+        <button class="btn" type="submit">Start the quiz</button>
+      </form>
+    </section>
+
+    <!-- Question -->
+    <section class="card" id="quiz" hidden>
+      <div class="progress" id="progress"></div>
+      <p class="qnum" id="qnum"></p>
+      <p class="question" id="question"></p>
+      <div class="opts" id="opts"></div>
+      <button class="btn" id="next" disabled>Next</button>
+      <p class="note">No peeking: you'll see how you did at the end.</p>
+    </section>
+
+    <!-- Finish -->
+    <section class="card" id="finish" hidden>
+      <p class="kicker" id="finKicker"></p>
+      <div class="score" id="score"></div>
+      <p class="verdict" id="verdict"></p>
+      <div class="reveals" id="reveals"></div>
+      <button class="btn ghost" id="again">Play again</button>
+      <p class="foot">Made with love by The Beatles for Viggy's 46th. <a href="https://viggyturns46.vercel.app">Visit Viggy's site</a> · <a href="results.html">Scoreboard</a></p>
+    </section>
+  </main>
+
+  <script src="quiz-data.js"></script>
+  <script>
+  (function () {
+    var CODE = "viggy46";
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var name = "", idx = 0, answers = [];
+
+    // background photo cross-fade
+    var bg = $("bg"), layers = [document.createElement("img"), document.createElement("img")], front = 0;
+    layers.forEach(function (im) { im.alt = ""; bg.appendChild(im); });
+    function setBg(src) {
+      var next = layers[1 - front];
+      next.onload = function () { next.classList.add("on"); layers[front].classList.remove("on"); front = 1 - front; };
+      next.src = src;
+    }
+    setBg("img/p14177.jpg");
+    QUIZ.forEach(function (q) { var a = new Image(); a.src = q.bg; });
+
+    try { $("name").value = localStorage.getItem("viggyquiz_name") || ""; } catch (e) {}
+
+    $("startForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = $("code").value.toLowerCase().replace(/\s+/g, "");
+      name = $("name").value.trim();
+      var err = code !== CODE ? "That's not the access code. Ask a Beatle." : (!name ? "Please add your name for the scoreboard." : "");
+      if (err) { $("startErr").textContent = err; var f = $("startForm"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
+      try { localStorage.setItem("viggyquiz_name", name); } catch (e2) {}
+      trackCall("start", { name: name });
+      idx = 0; answers = [];
+      $("start").hidden = true; $("quiz").hidden = false;
+      show();
+    });
+
+    function show() {
+      var q = QUIZ[idx];
+      setBg(q.bg);
+      $("progress").innerHTML = QUIZ.map(function (_, i) { return '<span class="' + (i < idx ? "done" : i === idx ? "now" : "") + '"></span>'; }).join("");
+      $("qnum").textContent = "Question " + (idx + 1) + " of " + QUIZ.length;
+      $("question").textContent = q.question;
+      $("opts").innerHTML = q.options.map(function (o, i) {
+        return '<button class="opt" data-i="' + i + '"><span class="l">' + "ABCD"[i] + "</span>" + esc(o) + "</button>";
+      }).join("");
+      $("next").disabled = true;
+      $("next").textContent = idx === QUIZ.length - 1 ? "See my score" : "Next";
+      var card = $("quiz"); card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+    }
+
+    $("opts").addEventListener("click", function (e) {
+      var b = e.target.closest(".opt"); if (!b) return;
+      answers[idx] = +b.dataset.i;
+      [].forEach.call($("opts").children, function (o) { o.classList.toggle("sel", o === b); });
+      $("next").disabled = false;
+    });
+
+    $("next").addEventListener("click", function () {
+      if (answers[idx] == null) return;
+      if (idx < QUIZ.length - 1) { idx++; show(); window.scrollTo(0, 0); } else finish();
+    });
+
+    function finish() {
+      var score = QUIZ.reduce(function (n, q, i) { return n + (answers[i] === q.correctIndex ? 1 : 0); }, 0);
+      trackCall("save", { name: name, answers: answers });
+      setBg("img/p16428.jpg");
+      $("quiz").hidden = true; $("finish").hidden = false; window.scrollTo(0, 0);
+      $("finKicker").textContent = name + ", you scored";
+      $("score").innerHTML = score + "<small> / " + QUIZ.length + "</small>";
+      $("verdict").textContent = score === 10 ? "Certified Beatle. Allah maalik! 🙏" :
+        score >= 8 ? "Practically family. Grace!" : score >= 5 ? "Solid. A few more video calls and you'll ace it." :
+        "Time for a long call with Viggy. He'll start it anyway.";
+      $("reveals").innerHTML = QUIZ.map(function (q, i) {
+        var ok = answers[i] === q.correctIndex;
+        return '<div class="rv"><img loading="lazy" src="' + q.reveal + '" alt="" /><div>' +
+          '<p class="q">' + (i + 1) + ". " + esc(q.question) + "</p>" +
+          '<p class="a ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ " : "✗ ") + esc(q.options[q.correctIndex]) +
+          (ok ? "" : '<span class="yours">You said: ' + esc(q.options[answers[i]]) + "</span>") + "</p>" +
+          '<p class="p">' + esc(q.proof) + "</p></div></div>";
+      }).join("");
+    }
+
+    $("again").addEventListener("click", function () {
+      $("finish").hidden = true; $("start").hidden = false; $("startErr").textContent = ""; setBg("img/p14177.jpg"); window.scrollTo(0, 0);
+    });
+  })();
+  </script>
+</body>
+</html>

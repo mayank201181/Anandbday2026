@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viggy Quiz Scoreboard · The Beatles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #080b16; --panel: rgba(16,21,40,0.85); --line: rgba(232,200,122,0.22); --gold: #e8c87a; --gold-soft: #f0d98c;
+      --cream: #f5f1e8; --text: #e7e3d8; --muted: #9aa0b5; --ok: #8fd3a5; --bad: #f0a3a3;
+      --serif: "Cormorant Garamond", Georgia, serif; --sans: "Inter", system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: radial-gradient(120% 80% at 50% -10%, #16203f 0%, #0e1326 40%, var(--bg) 100%) fixed; background-color: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100%; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); text-align: center; }
+    h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 7vw, 2.8rem); color: var(--cream); text-align: center; margin: 10px 0 22px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; }
+    [hidden] { display: none !important; }
+    form { display: flex; gap: 10px; flex-wrap: wrap; }
+    input { flex: 1 1 200px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 12px; color: var(--cream); font: 500 1rem var(--sans); padding: 12px 14px; outline: none; }
+    button { padding: 12px 20px; border-radius: 12px; border: 0; cursor: pointer; background: linear-gradient(180deg, var(--gold-soft), #c9a455); color: #1a1408; font: 600 0.9rem var(--sans); }
+    button.ghost { background: transparent; color: var(--gold-soft); border: 1px solid var(--line); }
+    .err { color: var(--bad); font-size: 0.85rem; margin-top: 10px; min-height: 1.1em; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--muted); font-size: 0.85rem; flex-wrap: wrap; }
+    .row { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: center; padding: 12px 6px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .row:first-child { border-top: 0; }
+    .rank { font-family: var(--serif); font-size: 1.4rem; color: var(--gold); text-align: center; }
+    .who { font-weight: 600; color: var(--cream); }
+    .when { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .ticks { margin-top: 6px; display: flex; gap: 3px; flex-wrap: wrap; }
+    .ticks span { width: 20px; height: 20px; border-radius: 5px; font-size: 0.7rem; display: grid; place-items: center; font-weight: 600; }
+    .ticks .y { background: rgba(143,211,165,0.18); color: var(--ok); } .ticks .n { background: rgba(240,163,163,0.15); color: var(--bad); }
+    .pts { font-family: var(--serif); font-size: 1.7rem; color: var(--gold-soft); }
+    .pts small { font-size: 0.95rem; color: var(--muted); }
+    h2 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; color: var(--cream); margin: 26px 0 12px; }
+    .qs { display: grid; gap: 8px; }
+    .qrow { display: grid; grid-template-columns: 1fr 64px; gap: 12px; align-items: center; font-size: 0.86rem; }
+    .meter { height: 8px; border-radius: 8px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 5px; }
+    .meter i { display: block; height: 100%; background: var(--gold); }
+    .pct { text-align: right; color: var(--gold-soft); font-weight: 600; }
+    .empty { color: var(--muted); text-align: center; padding: 18px 0; }
+    .foot { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 22px; }
+    .foot a { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">How well do you know Viggy?</p>
+    <h1>Scoreboard</h1>
+
+    <section class="card" id="lock">
+      <form id="passForm" autocomplete="off">
+        <input id="pass" type="password" placeholder="scoreboard passcode" />
+        <button type="submit">Show scores</button>
+      </form>
+      <p class="err" id="err" role="alert"></p>
+    </section>
+
+    <section id="board" hidden>
+      <div class="card">
+        <div class="bar"><span id="count"></span><span><button class="ghost" id="refresh">Refresh</button> <button class="ghost" id="lockBtn">Lock</button></span></div>
+        <div id="rows"></div>
+      </div>
+      <h2>Which questions caught people out</h2>
+      <div class="card"><div class="qs" id="qs"></div></div>
+    </section>
+
+    <p class="foot"><a href="./">Back to the quiz</a> · <a href="https://viggyturns46.vercel.app">Viggy's site</a></p>
+  </main>
+
+  <script src="quiz-data.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var passcode = "";
+    try { passcode = sessionStorage.getItem("viggyquiz_pass") || ""; } catch (e) {}
+
+    async function load() {
+      var r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "results", passcode: passcode }) });
+      if (r.status === 401) { $("err").textContent = "That's not the passcode."; passcode = ""; return; }
+      if (!r.ok) { $("err").textContent = "Couldn't load the scores. Try again in a moment."; return; }
+      try { sessionStorage.setItem("viggyquiz_pass", passcode); } catch (e) {}
+      var data = await r.json(), rows = data.rows || [];
+      $("lock").hidden = true; $("board").hidden = false;
+      $("count").textContent = rows.length + (rows.length === 1 ? " player" : " players");
+      $("rows").innerHTML = rows.length ? rows.map(function (p, i) {
+        var t = new Date(p.at);
+        return '<div class="row"><div class="rank">' + (i + 1) + '</div><div><div class="who">' + esc(p.name) + '</div>' +
+          '<div class="when">' + t.toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + '</div>' +
+          '<div class="ticks">' + QUIZ.map(function (q, k) { var ok = p.answers[k] === q.correctIndex;
+            return '<span class="' + (ok ? "y" : "n") + '" title="Q' + (k + 1) + '">' + (k + 1) + '</span>'; }).join("") + '</div></div>' +
+          '<div class="pts">' + p.score + '<small>/' + p.total + '</small></div></div>';
+      }).join("") : '<p class="empty">No scores yet. Share the quiz!</p>';
+      $("qs").innerHTML = QUIZ.map(function (q, k) {
+        var n = rows.length, c = rows.filter(function (p) { return p.answers[k] === q.correctIndex; }).length;
+        var pct = n ? Math.round(100 * c / n) : 0;
+        return '<div class="qrow"><div>' + (k + 1) + '. ' + esc(q.question) + '<div class="meter"><i style="width:' + pct + '%"></i></div></div><div class="pct">' + (n ? pct + "%" : "–") + '</div></div>';
+      }).join("");
+    }
+    $("passForm").addEventListener("submit", function (e) { e.preventDefault(); $("err").textContent = ""; passcode = $("pass").value.trim(); load(); });
+    $("refresh").addEventListener("click", load);
+    $("lockBtn").addEventListener("click", function () { try { sessionStorage.removeItem("viggyquiz_pass"); } catch (e) {} passcode = ""; $("board").hidden = true; $("lock").hidden = false; $("pass").value = ""; });
+    if (passcode) load();
+  })();
+  </script>
+</body>
+</html>
