@@ -69,8 +69,8 @@ window.TRIBUTE = {
     { year: 2022, age: 41, title: "The Beatles, together again", note: "After years apart, the four reunited in Mumbai. Anand booked the place, organised the food, offered to bring a home-cooked dabba for a recovering friend. \"May 4 of us always be 1 whether it's 41 or 51 .. or 71.\"", photo: { src: "assets/photos/p411.jpg", i: 13 } },
     { year: 2023, age: 42, title: "20 years a CA, 25 years a fanboy", note: "Two decades since the four passed CA together. And 25 years after first-day-first-show of Dil Se in 1998, he was back in the front row for Jawan: \"He is bald, he is bad and he is back.\"", photo: { src: "assets/photos/p452.jpg", i: 17 } },
     { year: 2024, age: 43, title: "Just a dot in the vast expanse", note: "He spent his birthday on a mountain, posting a humble aerial photo — and a reminder that the picture never shows the twelve hard hours of climbing behind it.", photo: { src: "assets/photos/p514.jpg", i: 21 } },
-    { year: 2025, age: 44, title: "Valley of Flowers", note: "22 years a CA, a new senior role, his son Aarush winning first prize at a science fest — and Anand still out trekking the Valley of Flowers at 44, \"doing stuff which we used to do at 23.\"", photo: { src: "assets/photos/p547.jpg", i: 24 } },
-    { year: 2026, age: 45, title: "He found his voice again", note: "After two years of vocal-cord pain that stole his voice, Anand sang in public again. Vighanesh secretly flew in to cheer from the crowd. \"One need not be the best singer … as long as one has best true friends.\"", photo: { src: "assets/photos/p576.jpg", i: 25 } },
+    { year: 2025, age: 44, title: "Valley of Flowers", note: "22 years a CA, a new senior role, his son Aarush winning first prize at a science fest — and Anand still out trekking the Valley of Flowers at 44, \"doing stuff which we used to do at 23.\"", photo: { src: "assets/photos/p547.jpg", i: 23 } },
+    { year: 2026, age: 45, title: "He found his voice again", note: "After two years of vocal-cord pain that stole his voice, Anand sang in public again. Vighanesh secretly flew in to cheer from the crowd. \"One need not be the best singer … as long as one has best true friends.\"", photo: { src: "assets/photos/p576.jpg", i: 24 } },
   ],
 
   // ── What the Beatles say about you ─────────────────────────────────────
@@ -84,7 +84,6 @@ window.TRIBUTE = {
     { text: "He has been a part of all major / important phases of my life — good and bad.", who: "Vighanesh", date: "2017-10-15" },
     { text: "Everyone of us has some unique qualities … but you have all the qualities :)", who: "Paras", date: "2020-08-17" },
     { text: "How do you manage so many things man — social, family, networking, work, religious stuff. Quite commendable.", who: "Vighanesh", date: "2023-02-25" },
-    { text: "Bachpan se hi the most articulate and cogent speaker.", who: "Mayank", date: "2023-02-25" },
     { text: "@Anand 1806 doing stuff which we used to do at 23-25 years 👍", who: "Paras", date: "2024-06-22" },
     { text: "Grace maalik … what precious moments in life … both days … pure gold.", who: "Vighanesh", date: "2026-02-15" },
     { text: "Only you can connect the ignorant one to the evolved one — via the right analogies and examples — to complete our understanding.", who: "Mayank", date: "2025-11-13" },
@@ -166,7 +165,6 @@ window.TRIBUTE = {
     { src: "assets/photos/p510.jpg", caption: "Cake & family", date: "2024-11-19" },
     { src: "assets/photos/p514.jpg", caption: "Father and son", date: "2024-12-26" },
     { src: "assets/photos/p520.jpg", caption: "Family, all together", date: "2025-01-05" },
-    { src: "assets/photos/p535.jpg", caption: "On the pitch", date: "2025-06-15" },
     { src: "assets/photos/p547.jpg", caption: "Brothers", date: "2025-09-07" },
     { src: "assets/photos/p576.jpg", caption: "Finding his voice again", date: "2026-02-07" },
     { video: "assets/photos/v_singing.mp4", poster: "assets/photos/v_singing.jpg", caption: "Finding his voice again — live", date: "2026-02-07" },
