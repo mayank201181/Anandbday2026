@@ -12,3 +12,7 @@ GitHub Pages — and to grow once the photos arrive.
 ## Viggy (Vighanesh) — 46th, 3 December 2026
 
 A third sister site in `viggy/`, built the same way: his own lines, the Beatles years (Shanghai → New York → London), legends, milestones, birthday wishes, 38 photos and 4 videos. Live at https://viggyturns46.vercel.app (access code `viggy46`). Every quote re-checked verbatim against the chat.
+
+## How well do you know Viggy? — quiz
+
+`viggy-quiz/`: a 10-question multiple-choice quiz built only from the chat. Answers are revealed at the end with the photo and the actual message, and every attempt is saved to a Vercel Blob store (`viggyquiz-blob`). Live at https://viggyquiz.vercel.app (access code `viggy46`); scoreboard at /results (passcode `beatles46`).
